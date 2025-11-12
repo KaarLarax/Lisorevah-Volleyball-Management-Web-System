@@ -1,0 +1,80 @@
+<?php
+require_once __DIR__ . '/../includes/functions.php';
+require_login();
+
+// Verificar que sea admin
+if (($_SESSION['user_rol'] ?? '') !== 'admin') {
+    header('Location: /login.php');
+    exit;
+}
+
+include __DIR__ . '/../includes/header.php';
+?>
+
+<div class="admin-panel">
+    <h2>Panel de Administración</h2>
+    <p>Bienvenido, <strong><?php echo esc($_SESSION['username']); ?></strong>.</p>
+
+    <div style="margin-top: 30px;">
+        <h3>Gestión del Sistema</h3>
+        <ul style="list-style: none; padding: 0;">
+            <li style="margin-bottom: 10px;">
+                <a href="gestionar_equipos.php" style="display: inline-block; padding: 10px 20px; background: #0056b3; color: #fff; text-decoration: none; border-radius: 4px;">
+                    📋 Gestionar Equipos
+                </a>
+            </li>
+            <li style="margin-bottom: 10px;">
+                <a href="gestionar_jugadores.php" style="display: inline-block; padding: 10px 20px; background: #0056b3; color: #fff; text-decoration: none; border-radius: 4px;">
+                    👥 Gestionar Jugadores
+                </a>
+            </li>
+            <li style="margin-bottom: 10px;">
+                <a href="gestionar_canchas.php" style="display: inline-block; padding: 10px 20px; background: #0056b3; color: #fff; text-decoration: none; border-radius: 4px;">
+                    🏟️ Gestionar Canchas
+                </a>
+            </li>
+            <li style="margin-bottom: 10px;">
+                <a href="gestionar_arbitros.php" style="display: inline-block; padding: 10px 20px; background: #0056b3; color: #fff; text-decoration: none; border-radius: 4px;">
+                    👨‍⚖️ Gestionar Árbitros
+                </a>
+            </li>
+            <li style="margin-bottom: 10px;">
+                <a href="gestionar_jornadas.php" style="display: inline-block; padding: 10px 20px; background: #0056b3; color: #fff; text-decoration: none; border-radius: 4px;">
+                    📅 Gestionar Jornadas
+                </a>
+            </li>
+            <li style="margin-bottom: 10px;">
+                <a href="gestionar_torneos.php" style="display: inline-block; padding: 10px 20px; background: #6f42c1; color: #fff; text-decoration: none; border-radius: 4px;">
+                    🏆 Gestionar Torneos
+                </a>
+            </li>
+            <li style="margin-bottom: 10px;">
+                <a href="programar_partido.php" style="display: inline-block; padding: 10px 20px; background: #28a745; color: #fff; text-decoration: none; border-radius: 4px;">
+                    ⚡ Programar Partido
+                </a>
+            </li>
+            <li style="margin-bottom: 10px;">
+                <a href="registrar_resultado.php" style="display: inline-block; padding: 10px 20px; background: #ffc107; color: #000; text-decoration: none; border-radius: 4px;">
+                    🏆 Registrar Resultados
+                </a>
+            </li>
+            <li style="margin-bottom: 10px;">
+                <a href="gestionar_asistencias.php" style="display: inline-block; padding: 10px 20px; background: #17a2b8; color: #fff; text-decoration: none; border-radius: 4px;">
+                    📋 Gestionar Asistencias
+                </a>
+            </li>
+            <li style="margin-bottom: 10px;">
+                <a href="gestionar_galeria.php" style="display: inline-block; padding: 10px 20px; background: #6f42c1; color: #fff; text-decoration: none; border-radius: 4px;">
+                    🖼️ Gestionar Galería
+                </a>
+            </li>
+            <li style="margin-bottom: 10px;">
+                <a href="crear_capitan.php" style="display: inline-block; padding: 10px 20px; background: #17a2b8; color: #fff; text-decoration: none; border-radius: 4px;">
+                    👨‍✈️ Crear Capitán de Equipo
+                </a>
+            </li>
+        </ul>
+    </div>
+</div>
+
+<?php include __DIR__ . '/../includes/footer.php'; ?>
